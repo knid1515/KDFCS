@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDFCS · Drive Studio</title>
+<style>
+:root{--bg:#f3f7f7;--panel:#fff;--ink:#162e37;--muted:#647b83;--line:#dce7e8;--primary:#087e83;--primary2:#136168;--sidebar:#163640;--sideink:#d8ebed;--hover:#e6f3f2;--warn:#ad6512;--danger:#b14343;--success:#137957;--shadow:0 8px 28px #1636400c;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 "Sarabun","Noto Sans Thai",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg)}body.dark{--bg:#111e25;--panel:#1b2d35;--ink:#e6f3f3;--muted:#9bb6bd;--line:#30474e;--primary:#178f94;--primary2:#69cbcb;--hover:#223f45;--warn:#f4bc69;--danger:#f19a9a;--success:#70d6b0;--shadow:0 8px 28px #0003;color-scheme:dark}
+button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--primary2);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #46c6c2;outline-offset:2px}
+.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--sidebar);color:var(--sideink);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:20px 12px;z-index:20}.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 24px}.brandMark{width:42px;height:42px;border-radius:14px;background:#3fc5bd;color:#12323a;display:grid;place-items:center;font-weight:900;font-size:28px;flex:none}.brand b{color:#fff;font-size:17px;display:block;white-space:nowrap}.brand small,.sidebarFoot small{display:block;color:#a8c0c5;font-size:11px}.brand button{margin-left:auto;color:#d9f4f4}
+nav{display:grid;gap:5px;overflow:auto}.navBtn{display:flex;align-items:center;gap:12px;text-align:left;color:var(--sideink);background:none;border:0;padding:12px 14px;border-radius:11px;width:100%;white-space:nowrap}.navBtn:hover{background:#ffffff12}.navBtn.active{background:#3fc5bd;color:#153b40;font-weight:700}.navIcon{font-size:19px;width:23px;text-align:center;flex:none}.sidebarFoot{border-top:1px solid #ffffff22;margin-top:auto;padding:16px 10px 0;display:flex;gap:9px;align-items:center;min-width:0}.sidebarFoot b{font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}.statusDot{height:9px;width:9px;flex:none;border-radius:50%;background:#60dd9c}
+.workspace{min-width:0;display:flex;flex-direction:column}.topbar{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 28px}.titleWrap,.topActions{display:flex;align-items:center;gap:12px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:bold}h1,h2,h3,p{margin:0}h1{font-size:22px;line-height:1.3}h2{font-size:19px}h3{font-size:15px}small,.muted{color:var(--muted)}main{padding:26px 28px;min-width:0;flex:1}footer{font-size:11px;color:var(--muted);padding:12px 28px;text-align:center}
+.btn,.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none!important;white-space:nowrap}.btn:hover,.icon-btn:hover{background:var(--hover)}.primary{background:var(--primary);border-color:var(--primary);color:white;box-shadow:0 3px 0 #075f64}.primary:hover{background:#0c646b}.danger{color:var(--danger)}.small{font-size:12px;padding:5px 9px}.icon-btn{border:0;background:transparent;padding:7px 9px}.hidden{display:none!important}#mobileMenu{display:none}
+.panel{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);padding:19px;margin-bottom:18px;min-width:0}.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;box-shadow:var(--shadow)}.stat .num{font-size:27px;line-height:1.3;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stat .glyph{width:31px;height:31px;background:var(--hover);color:var(--primary2);display:grid;place-items:center;border-radius:10px;margin-bottom:9px;font-size:17px}.stat .label{color:var(--muted);font-size:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hero{background:#163640;color:#f2ffff;border:0;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:14px}.hero h2{font-size:22px}.hero p{color:#c6e2e3;margin-top:5px}.hero .btn{background:#3fc5bd;color:#163640;border-color:#3fc5bd;box-shadow:0 3px 0 #239d99}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:5px;min-width:0}.field label{color:var(--muted);font-size:12px;font-weight:600}.field input,.field select,.toolbar input,.toolbar select,textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:var(--panel);color:var(--ink)}.full{grid-column:1/-1}.inputGroup{display:flex;gap:7px}.inputGroup input{flex:1}.checkline{display:flex;align-items:center;gap:7px}.checkline input{width:17px;height:17px;accent-color:var(--primary);flex:none}input[type=checkbox]{accent-color:var(--primary)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{width:auto;max-width:100%;flex:1;min-width:110px}.toolbar .btn{flex:none}.tableWrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}th{background:var(--bg);color:var(--muted);font-size:11px;font-weight:650;text-align:left;padding:11px 12px}td{border-top:1px solid var(--line);padding:10px 12px;vertical-align:middle}tbody tr:hover{background:var(--hover)}td.name{max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badge{display:inline-flex;border-radius:999px;background:var(--hover);color:var(--primary2);padding:2px 9px;font-weight:700;font-size:11px;white-space:nowrap}.badge.DONE{color:var(--success)}.badge.FAILED,.badge.BLOCKED{color:var(--danger)}.badge.PARTIAL,.badge.PAUSED,.badge.SCAN_LIMIT,.badge.SKIPPED{color:var(--warn)}.badge.CANCELLED{color:var(--muted)}
+.progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}.progress>div{height:100%;background:linear-gradient(90deg,#0b8e88,#40c5a8);transition:width .3s}.barrow{display:grid;grid-template-columns:100px 1fr 40px;align-items:center;gap:10px;margin:7px 0}.barrow .progress{margin:0}.notice{border-radius:10px;background:#fff1d8;color:#714313;padding:12px 14px;margin-bottom:14px;border:1px solid #e9ca91}.dark .notice{background:#533b20;color:#f4d6a1;border-color:#705332}.info{background:var(--hover);color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:10px;margin:12px 0}.path{font-size:11px;display:block;color:var(--muted);max-width:340px;overflow:hidden;text-overflow:ellipsis}.pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.empty{text-align:center;color:var(--muted);padding:32px 10px}.loader{display:flex;justify-content:center;gap:10px;align-items:center;padding:50px 5px}.spinner{height:22px;width:22px;border:3px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);width:min(720px,94vw);max-height:85vh;overflow:auto;padding:20px;box-shadow:0 20px 90px #0005}dialog::backdrop{background:#132a35a0}.modalHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}#toastArea{position:fixed;bottom:20px;right:20px;z-index:200;display:grid;gap:8px;max-width:min(420px,90vw)}.toast{background:#173c47;color:#fff;padding:12px 17px;border-radius:12px;box-shadow:0 8px 25px #0003;animation:slide .2s ease-out}.toast.error{background:#92393d}@keyframes slide{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}
+.collapsed{grid-template-columns:72px minmax(0,1fr)}.collapsed .navLabel,.collapsed .brand>div:nth-child(2),.collapsed .sidebarFoot>div:nth-child(2){display:none}.collapsed .brand{padding:4px 0 22px;flex-wrap:wrap;justify-content:center}.collapsed .brand button{margin:auto}.collapsed .navBtn{justify-content:center;padding:12px 4px}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{grid-template-columns:205px minmax(0,1fr)}.shell.collapsed{grid-template-columns:72px minmax(0,1fr)}.topbar{padding:13px 20px}main{padding:18px 20px}.split{grid-template-columns:1fr}}
+@media(max-width:720px){.shell,.shell.collapsed{display:block}.sidebar{position:fixed;top:0;left:0;width:245px;transform:translateX(-100%);transition:transform .2s}.shell.mobileOpen .sidebar{transform:translateX(0);box-shadow:0 0 0 100vmax #0006}.shell.collapsed .navLabel,.shell.collapsed .brand>div:nth-child(2){display:block}.shell.collapsed .navBtn{justify-content:flex-start}.shell.collapsed .brand{flex-wrap:nowrap}.shell.collapsed .brand button{margin-left:auto}#mobileMenu{display:block}.topbar{padding:11px 12px}.titleWrap{gap:3px}h1{font-size:18px}.topActions{gap:6px}.topActions .ghost{display:none}.topActions .btn{padding:8px 10px}main{padding:14px 12px}.panel{padding:14px}.cards{gap:8px}.stat{padding:12px}.stat .num{font-size:23px}.formgrid{grid-template-columns:1fr}.hero{display:block}.hero .btn{margin-top:12px}.toolbar .btn{flex:1}.brand .icon-btn{display:none}.tableWrap{max-width:100%}td.name{max-width:220px}footer{padding:10px}}
+@media print{.sidebar,.topbar,.toolbar,.actions,footer,#toastArea,.btn,.pagination{display:none!important}.shell{display:block}main{padding:0}.panel{box-shadow:none;border:0}.tableWrap{overflow:visible}table{font-size:10px;white-space:normal}body{background:#fff;color:#000}@page{size:A4 landscape;margin:12mm}}
+</style>
+
+</head>
+<body>
+<div id="app" class="shell">
+ <aside id="sidebar" class="sidebar">
+  <div class="brand"><div class="brandMark" aria-hidden="true">⇄</div><div><b>Drive Studio</b><small>Krunid · KDFCS</small></div><button id="collapse" class="icon-btn" title="ย่อเมนู" aria-label="ย่อเมนู">☰</button></div>
+  <nav id="nav" aria-label="เมนูหลัก"></nav>
+  <div class="sidebarFoot"><div class="statusDot"></div><div><b id="identity">กำลังเชื่อมต่อ</b><small id="version">V1.1.0</small></div></div>
+ </aside>
+ <div class="workspace">
+  <header class="topbar"><div class="titleWrap"><button id="mobileMenu" class="icon-btn" aria-label="เปิดเมนู">☰</button><div><small class="eyebrow">KRUNID STUDIO</small><h1 id="pageTitle">ภาพรวม</h1></div></div><div class="topActions"><a id="sheetLink" target="_blank" rel="noopener" class="btn ghost hidden">↗ ฐานข้อมูล</a><button class="btn primary" id="newJob">＋ งานใหม่</button></div></header>
+  <main id="content" tabindex="-1"><div class="loader"><span class="spinner"></span> กำลังโหลดระบบ</div></main>
+  <footer>ครูนิดสตูดิโอ · KDFCS V1.1.0 · ไม่แก้ไขไฟล์ต้นฉบับ</footer>
+ </div>
+</div>
+<div id="toastArea" aria-live="polite"></div>
+<dialog id="modal"><div class="modalHead"><h2 id="modalTitle"></h2><button id="modalClose" class="icon-btn" aria-label="ปิดหน้าต่าง">✕</button></div><div id="modalBody"></div></dialog>
+<script>
+// KDFCS v1.1.0 | Frontend | ครูนิดสตูดิโอ
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr=esc;
+const foldersMime='application/vnd.google-apps.folder';
+const STATUS={SCANNING:'กำลังสแกน',SCAN_LIMIT:'ถึงขอบเขตสแกน',READY:'พร้อมคัดลอก',QUEUED:'รอคิว',COPYING:'กำลังคัดลอก',PAUSED:'หยุดชั่วคราว',DONE:'สำเร็จ',PARTIAL:'สำเร็จบางส่วน',FAILED:'ล้มเหลว',CANCELLED:'ยกเลิก',PENDING:'รอดำเนินการ',BLOCKED:'จำกัดสิทธิ์',SKIPPED:'ข้าม'};
+const menu=[['dashboard','◫','ภาพรวม'],['new','＋','สร้างงานคัดลอก'],['browse','▱','สำรวจไฟล์'],['queue','◴','คิวงาน'],['history','↶','ประวัติงาน'],['backup','◈','สำรองข้อมูล / แม่แบบ'],['reports','▥','รายงาน'],['logs','≡','บันทึก / แจ้งเตือน'],['settings','⚙','ตั้งค่า'],['health','⊙','สถานะระบบ'],['help','?','คู่มือ']];
+const fileTypes=[['all','ทั้งหมด'],['files','ไฟล์'],['folders','โฟลเดอร์'],['docs','Google Docs'],['sheets','Google Sheets'],['slides','Google Slides'],['forms','Google Forms'],['pdf','PDF'],['image','รูปภาพ'],['video','วิดีโอ'],['audio','เสียง'],['office','Microsoft Office'],['zip','ZIP'],['shortcut','Shortcut'],['blocked','ข้าม / จำกัดสิทธิ์'],['done','สำเร็จ'],['failed','ล้มเหลว']];
+const state={page:'dashboard',info:null,jobId:'',detailQuery:{page:1,q:'',type:'all',sort:'tree',ext:'',from:'',to:''},jobQuery:{page:1,q:'',status:''},logQuery:{page:1,q:'',level:''},busy:false,generation:0,browseParent:'root',browseToken:'',browseStack:[],selected:new Set(),picker:null,collapsedPaths:new Set()};
+const isDemo=!(window.google&&google.script&&google.script.run);
+const date=v=>v?new Date(v).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',dateStyle:'medium',timeStyle:'short'}):'—';
+const number=v=>Number(v||0).toLocaleString('th-TH');
+function bytes(v){if(v===''||v===null||v===undefined)return '—';let n=Number(v),i=0;const u=['B','KB','MB','GB','TB'];if(!Number.isFinite(n))return '—';while(n>=1024&&i<4){n/=1024;i++;}return n.toFixed(i?1:0)+' '+u[i];}
+function badge(v){return '<span class="badge '+attr(v)+'">'+esc(STATUS[v]||v)+'</span>';}
+function link(id,label='เปิด'){if(isDemo)return id?'<span class="muted">จำลอง</span>':'—';return /^[a-zA-Z0-9_-]+$/.test(String(id||''))?'<a target="_blank" rel="noopener" href="https://drive.google.com/open?id='+encodeURIComponent(id)+'">'+esc(label)+' ↗</a>':'—';}
+function button(label,action,extra='',cls=''){return '<button type="button" class="btn '+cls+'" data-action="'+attr(action)+'" '+extra+'>'+esc(label)+'</button>';}
+function options(arr,value){return arr.map(([k,l])=>'<option value="'+attr(k)+'" '+(String(k)===String(value)?'selected':'')+'>'+esc(l)+'</option>').join('');}
+function stat(label,value,icon='◫'){return '<div class="stat"><div class="glyph">'+esc(icon)+'</div><div class="label">'+esc(label)+'</div><div class="num">'+esc(value)+'</div></div>';}
+function panel(title,body,actions=''){return '<section class="panel"><div class="sectionHead"><h2>'+esc(title)+'</h2>'+actions+'</div>'+body+'</section>';}
+function empty(message='ยังไม่มีข้อมูล'){return '<div class="empty">'+esc(message)+'</div>';}
+function table(headers,rows){return rows.length?'<div class="tableWrap"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':empty();}
+function tr(cells){return '<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';}
+function pag(data,key){return '<div class="pagination"><small>'+number(data.total)+' รายการ · หน้า '+data.page+' / '+data.pages+'</small><div>'+button('ก่อนหน้า','page','data-key="'+key+'" data-page="'+(data.page-1)+'" '+(data.page<=1?'disabled':''),'small')+' '+button('ถัดไป','page','data-key="'+key+'" data-page="'+(data.page+1)+'" '+(data.page>=data.pages?'disabled':''),'small')+'</div></div>';}
+function toast(message,error=false){const x=document.createElement('div');x.className='toast'+(error?' error':'');x.textContent=message;$('toastArea').append(x);setTimeout(()=>x.remove(),4500);}
+function rpc(action,p={}){if(isDemo)return mock(action,p);return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e.message||String(e)))).api(action,p));}
+async function actionRun(fn){if(state.busy){toast('กำลังดำเนินการ กรุณารอสักครู่');return;}state.busy=true;document.body.setAttribute('aria-busy','true');try{await fn();}catch(e){toast(e.message||String(e),true);}finally{state.busy=false;document.body.removeAttribute('aria-busy');}}
+function confirmBox(title,description,cb){modal(title,'<p>'+esc(description)+'</p><div class="actions">'+button('ยกเลิก','closeModal')+'<button id="confirmAction" class="btn primary">ยืนยัน</button></div>');$('confirmAction').onclick=()=>{$('modal').close();actionRun(cb);};}
+function modal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;if(!$('modal').open)$('modal').showModal();}
+$('modalClose').onclick=()=>$('modal').close();
+$('collapse').onclick=()=>$('app').classList.toggle('collapsed');
+$('mobileMenu').onclick=()=>$('app').classList.toggle('mobileOpen');
+$('newJob').onclick=()=>navigate('new');
+function updateNav(){
+ $('nav').innerHTML=menu.map(([key,icon,label])=>'<button class="navBtn '+(state.page===key||state.page==='detail'&&key==='queue'?'active':'')+'" title="'+attr(label)+'" data-action="nav" data-page="'+key+'"><span class="navIcon">'+icon+'</span><span class="navLabel">'+esc(label)+'</span></button>').join('');
+ $('pageTitle').textContent=state.page==='detail'?'รายละเอียดงาน':menu.find(m=>m[0]===state.page)?.[2]||'Drive Studio';
+}
+async function navigate(page,id){
+ state.page=page;if(id)state.jobId=id;
+ state.generation++;$('app').classList.remove('mobileOpen');updateNav();
+ $('content').innerHTML='<div class="loader"><span class="spinner"></span> กำลังโหลด</div>';
+ const g=state.generation;
+ try{const html=await view(page);if(g===state.generation){$('content').innerHTML=html;window.scrollTo(0,0);}}catch(e){if(g===state.generation)$('content').innerHTML=panel('ไม่สามารถโหลดข้อมูล', '<p>'+esc(e.message)+'</p>'+button('ลองใหม่','refresh'));}
+}
+async function refresh(){const g=state.generation,p=state.page;const html=await view(p);if(g===state.generation)$('content').innerHTML=html;}
+async function getInfo(){state.info=await rpc('bootstrap');const i=state.info;$('identity').textContent=isDemo?'โหมดทดลอง':i.owner;$('version').textContent='V'+i.version;document.body.classList.toggle('dark',i.settings.theme==='dark');if(!isDemo&&/^https:\/\/docs\.google\.com\//.test(i.dbUrl||'')){$('sheetLink').href=i.dbUrl;$('sheetLink').classList.remove('hidden');}return i;}
+function jobRows(jobs){return jobs.map(j=>tr(['<b>'+esc(j.name)+'</b><span class="path">'+esc(j.sourceName)+' → '+esc(j.destinationName)+'</span>',badge(j.status),date(j.created),button('รายละเอียด','openJob','data-id="'+attr(j.id)+'"','small')]));}
+function trend(jobs){
+ const m=new Map();jobs.forEach(j=>{const d=new Date(j.created).toLocaleDateString('th-TH',{month:'short',day:'numeric',timeZone:'Asia/Bangkok'});m.set(d,(m.get(d)||0)+1);});
+ const max=Math.max(1,...m.values());return [...m.entries()].reverse().map(([d,n])=>'<div class="barrow"><small>'+esc(d)+'</small><div class="progress"><div style="width:'+100*n/max+'%"></div></div><b>'+n+'</b></div>').join('')||empty('ยังไม่มีงาน');
+}
+async function view(page){
+ if(page==='dashboard'){
+   const i=await getInfo(),s=i.stats,c=i.counts;
+   return '<section class="panel hero"><div><h2>'+esc(i.settings.appName)+'</h2><p>คัดลอกและสำรองไฟล์ Google Drive พร้อมติดตามทุกขั้นตอน</p></div>'+button('＋ สร้างงานคัดลอก','nav','data-page="new"')+'</section>'+
+    (isDemo?'<div class="notice">โหมดทดลอง — ข้อมูลจำลอง ไม่เข้าถึง Google Drive จริง</div>':'')+
+    '<div class="cards">'+stat('งานทั้งหมด',number(c.total),'◫')+stat('งานสำเร็จ',number(c.done),'✓')+stat('กำลังทำงาน',number(c.running),'◴')+stat('หยุด / ต้องตรวจสอบ',number(c.paused+c.failed+c.partial),'!')+stat('รายการคัดลอกสำเร็จ',number(s.done),'⇄')+stat('ไฟล์ที่สแกนสะสม',number(s.files),'▤')+stat('โฟลเดอร์ที่สแกนสะสม',number(s.folders),'▱')+stat('ขนาดที่ทราบสะสม',bytes(s.bytes),'▰')+'</div>'+
+    '<div class="split">'+panel('งานล่าสุดตามวันที่',trend(i.jobs))+panel('พื้นที่จัดเก็บบัญชี','<p>ใช้งาน: <b>'+bytes(i.storage.usage)+'</b></p><p>ขีดจำกัด: <b>'+bytes(i.storage.limit)+'</b></p>'+(i.storage.limit?'<div class="progress"><div style="width:'+Math.min(100,100*Number(i.storage.usage||0)/Number(i.storage.limit))+'%"></div></div>':'<small>API อาจไม่รายงานขีดจำกัดของบัญชี</small>'))+'</div>'+
+    panel('งานล่าสุด',table(['ชื่องาน','สถานะ','สร้างเมื่อ','จัดการ'],jobRows(i.jobs)),button('ดูประวัติ','nav','data-page="history"','small'));
+ }
+ if(page==='new')return newForm();
+ if(page==='detail')return detailView(await rpc('detail',{id:state.jobId,...state.detailQuery}));
+ if(page==='queue'||page==='history'){
+   const q=state.jobQuery,d=await rpc('jobs',{...q,active:page==='queue'});
+   return panel(page==='queue'?'คิวงานที่ยังไม่สิ้นสุด':'ประวัติงานทั้งหมด',
+   '<form id="jobSearch" class="toolbar"><input name="q" placeholder="ค้นหาชื่องาน" value="'+attr(q.q)+'"><select name="status">'+options([['','ทุกสถานะ'],...Object.entries(STATUS).filter(([k])=>!['PENDING','BLOCKED','SKIPPED'].includes(k))],q.status)+'</select><button class="btn">ค้นหา</button>'+button('รีเฟรช','refresh','type="button"')+'</form>'+table(['ชื่องาน','สถานะ','วันสร้าง','จัดการ'],jobRows(d.rows))+pag(d,'jobQuery'));
+ }
+ if(page==='browse')return browseView(await rpc('browse',{parent:state.browseParent,token:state.browseToken}));
+ if(page==='backup')return backupView(await rpc('schedules'));
+ if(page==='reports'){
+   const rows=await rpc('report');state.report=rows;
+   return panel('รายงานการคัดลอก',table(['ชื่องาน','สถานะ','รายการ','สำเร็จ','ล้มเหลว','ข้าม','วันสร้าง'],rows.map(r=>tr([esc(r.name),badge(r.status),number(r.total),number(r.done),number(r.failed),number(r.skipped),date(r.created)]))),'<div class="actions">'+button('CSV','export','data-format="csv"','small')+button('JSON','export','data-format="json"','small')+button('พิมพ์ A4','print','','small')+'</div>');
+ }
+ if(page==='logs'){
+   const q=state.logQuery,d=await rpc('logs',q);
+   return panel('บันทึกระบบ / การแจ้งเตือน','<form id="logSearch" class="toolbar"><input name="q" placeholder="ค้นหาข้อความ" value="'+attr(q.q)+'"><select name="level">'+options([['','ทุกระดับ'],['INFO','INFO'],['WARN','WARN'],['ERROR','ERROR']],q.level)+'</select><button class="btn">ค้นหา</button>'+button('ล้างบันทึกเก่า','prune','type="button"','danger')+'</form>'+table(['เวลา','ระดับ','ข้อความ'],d.rows.map(r=>tr([date(r.time),badge(r.level),'<span title="'+attr(r.message)+'">'+esc(String(r.message).slice(0,140))+'</span>'])))+pag(d,'logQuery'));
+ }
+ if(page==='settings')return settingsView((await getInfo()).settings);
+ if(page==='health'){
+   const h=await rpc('health');
+   return panel('สถานะการเชื่อมต่อ','<div class="cards">'+stat('Drive API',h.drive==='OK'?'ปกติ':'ตรวจสอบ')+stat('Worker Trigger',h.workerTriggers)+stat('ชีตข้อมูล',h.tables.length)+stat('Version',h.version)+'</div><p>'+esc(h.spreadsheet)+' · '+esc(h.owner)+'</p><p>'+esc(h.drive)+'</p><div class="actions">'+button('ตรวจสอบใหม่','refresh')+button('ซ่อม Worker Trigger','repair')+'</div>')+panel('ฐานข้อมูล',table(['ชีต','จำนวนแถว'],h.tables.map(t=>tr([esc(t.name),number(t.rows)]))));
+ }
+ return panel('เริ่มต้นใช้งาน','<ol><li>สร้าง Google Sheets และเปิด Apps Script</li><li>วางไฟล์และ Manifest ตามคู่มือติดตั้ง</li><li>รัน setupKDFCS อนุญาตสิทธิ์ และ Deploy แบบ Only myself</li><li>สร้างงาน ใส่ URL ต้นทางและโฟลเดอร์ปลายทาง</li><li>ตรวจสอบ → สแกน → ตรวจผล → เลือกรายการ → เริ่มคัดลอก</li><li>Worker ทำงานเป็นรอบประมาณทุก 5 นาที ใช้ปุ่มประมวลผลรอบนี้เพื่อเร่งด้วยตนเอง</li></ol><div class="notice">ระบบไม่ลบไฟล์ต้นฉบับ ไม่เปิดแชร์สาธารณะ และไม่ข้ามข้อจำกัดการคัดลอกของเจ้าของไฟล์</div>');
+}
+function field(name,label,value='',type='text',extra=''){return '<div class="field"><label for="f_'+name+'">'+esc(label)+'</label><input id="f_'+name+'" name="'+name+'" type="'+type+'" value="'+attr(value)+'" '+extra+'></div>';}
+function selectField(name,label,arr,value){return '<div class="field"><label for="f_'+name+'">'+esc(label)+'</label><select name="'+name+'" id="f_'+name+'">'+options(arr,value)+'</select></div>';}
+function check(name,label,checked=false){return '<label class="checkline"><input type="checkbox" name="'+name+'" '+(checked?'checked':'')+'>'+esc(label)+'</label>';}
+function sourceField(name,label,value='',foldersOnly=false){return '<div class="field full"><label for="f_'+name+'">'+esc(label)+'</label><div class="inputGroup"><input required id="f_'+name+'" name="'+name+'" value="'+attr(value)+'" placeholder="วาง URL หรือ File / Folder ID"><button type="button" class="btn" data-action="pick" data-target="f_'+name+'" data-folders="'+foldersOnly+'">เลือกจาก Drive</button></div></div>';}
+function copyFields(c={},o={}){
+ return field('name','ชื่องาน',c.name||'')+field('rootName','ชื่อใหม่ของรายการราก',o.rootName||'')+
+ sourceField('sourceId','ต้นทาง',c.sourceId||'')+sourceField('destinationId','โฟลเดอร์ปลายทาง',c.destinationId||state.info?.settings.defaultDestination||'',true)+
+ selectField('duplicate','กรณีชื่อซ้ำ',[['rename','สร้างสำเนาชื่อใหม่'],['skip','ข้ามชื่อซ้ำ (รวมลูกของโฟลเดอร์ที่ข้าม)'],['reuse','ใช้โฟลเดอร์เดิม / เปลี่ยนชื่อไฟล์ซ้ำ']],o.duplicate||state.info?.settings.duplicate||'rename')+
+ selectField('shortcut','วิธีจัดการ Shortcut',[['skip','ข้ามทางลัด'],['link','สร้างทางลัดใหม่ไปยังเป้าหมายที่เข้าถึงได้']],o.shortcut||state.info?.settings.shortcut||'skip')+
+ field('scanLimit','ขอบเขตสแกนต่อชุด',o.scanLimit||state.info?.settings.scanLimit||1000,'number','min="10" max="100000" required')+
+ '<div class="field"><label>การสำรองข้อมูล</label>'+check('dateFolder','ต่อท้ายวันที่ในชื่อโฟลเดอร์ราก',o.dateFolder)+check('incremental','สำรองเพิ่มเฉพาะที่เปลี่ยน (ไม่ต่อท้ายวันที่)',o.incremental)+'</div>';
+}
+function newForm(){return panel('กำหนดต้นทางและปลายทาง','<form id="newForm"><div class="formgrid">'+copyFields()+'</div><div id="inspectResult"></div><div class="actions">'+button('ตรวจสอบต้นทาง / ปลายทาง','inspect','type="button"')+'<button class="btn primary">สร้างงานและสแกน</button></div></form><div class="info">ขั้นแรกระบบจะอ่านโครงสร้างเท่านั้น ยังไม่สร้างสำเนาจนกว่าจะยืนยันเริ่มงานหลังสแกน</div>');}
+function mimeName(m){return m===foldersMime?'โฟลเดอร์':m==='application/vnd.google-apps.shortcut'?'ทางลัด':m.startsWith('application/vnd.google-apps.')?m.split('.').pop():m.split('/').pop();}
+function detailView(d){
+ const j=d.job,s=d.stats,q=state.detailQuery,canSelect=j.status==='READY';
+ state.detail=d;const completed=s.done+s.failed+s.skipped,percent=s.total?Math.round(100*completed/s.total):0;
+ let controls=button('รีเฟรช','refresh')+' '+button('ประมวลผลรอบนี้','tick');
+ const ctl=(label,cmd,cls='')=>button(label,'control','data-command="'+cmd+'"',cls);
+ if(j.status==='SCAN_LIMIT'||(!j.scanDone&&['FAILED','PAUSED'].includes(j.status)))controls+=' '+ctl('สแกนต่อ +1,000','continueScan','primary');
+ if(canSelect)controls+=' '+ctl('เริ่มคัดลอก','start','primary');
+ if(['SCANNING','COPYING','QUEUED'].includes(j.status))controls+=' '+ctl('หยุดชั่วคราว','pause');
+ if(j.status==='PAUSED')controls+=' '+ctl('ดำเนินการต่อ','resume','primary');
+ if(['PARTIAL','FAILED','PAUSED'].includes(j.status)&&j.scanDone)controls+=' '+ctl('ลองรายการล้มเหลวใหม่','retry');
+ if(!['DONE','PARTIAL','CANCELLED','FAILED'].includes(j.status))controls+=' '+ctl('ยกเลิกงาน','cancel','danger');
+ if(['DONE','PARTIAL','CANCELLED','FAILED'].includes(j.status))controls+=' '+ctl('ทำซ้ำงาน','repeat');
+ const visible=d.rows.filter(r=>!Array.from(state.collapsedPaths).some(p=>r.path.startsWith(p+'/')));
+ return panel(j.name,'<div class="split"><div><small>ต้นทาง</small><h3>'+esc(j.sourceName)+'</h3>'+link(j.sourceId)+'</div><div><small>ปลายทาง</small><h3>'+esc(j.destinationName)+'</h3>'+link(j.destinationId)+'</div></div><div class="actions">'+badge(j.status)+'</div>'+(j.error?'<div class="notice">'+esc(j.error)+'</div>':'')+'<div class="actions">'+controls+'</div>')+
+ '<div class="cards">'+stat('รายการที่สแกน',number(s.total),'◫')+stat('ไฟล์',number(s.files),'▤')+stat('โฟลเดอร์',number(s.folders),'▱')+stat('ขนาดที่ทราบ',bytes(s.bytes),'▰')+stat('เลือกคัดลอก',number(s.selected),'✓')+stat('สำเร็จ',number(s.done),'⇄')+stat('จำกัด / ข้าม',number(s.skipped),'!')+stat('ล้มเหลว',number(s.failed),'×')+'</div>'+
+ panel('ความคืบหน้า','<div class="sectionHead"><span>'+(!j.scanDone?'สแกนแล้ว '+number(s.total)+' รายการ (ยังไม่ทราบจำนวนทั้งหมด)':'ประมวลผลแล้ว '+number(completed)+' / '+number(s.total)+' รายการ')+'</span><b>'+(!j.scanDone?'กำลังสแกน':percent+'%')+'</b></div>'+(j.scanDone?'<div class="progress"><div style="width:'+percent+'%"></div></div>':'')+'<small>ขนาดที่ไม่ทราบ: '+number(s.unknownSizes)+' ไฟล์ · ทางลัด '+number(s.shortcuts)+' · อัปเดต '+date(j.updated)+'</small>')+
+ panel('รายการไฟล์','<form id="detailSearch" class="toolbar"><input name="q" placeholder="ค้นหาชื่อหรือตำแหน่ง" value="'+attr(q.q)+'"><select name="type">'+options(fileTypes,q.type)+'</select><select name="sort">'+options([['tree','ตามโครงสร้าง'],['name','ชื่อ'],['size','ขนาดมากไปน้อย'],['date','แก้ไขล่าสุด']],q.sort)+'</select><input name="ext" placeholder="นามสกุล" value="'+attr(q.ext)+'"><input name="from" title="แก้ไขตั้งแต่" type="date" value="'+attr(q.from)+'"><input name="to" title="แก้ไขถึง" type="date" value="'+attr(q.to)+'"><button class="btn">กรอง</button></form><div class="toolbar">'+(canSelect?button('เลือกตามตัวกรอง','selectAll','data-selected="true"')+button('ยกเลิกเลือกตามตัวกรอง','selectAll','data-selected="false"'):'')+button('ขยายทั้งหมด','expandAll')+button('ย่อโฟลเดอร์หน้านี้','collapseAll')+button('ส่งออกหน้าปัจจุบัน','exportItems')+button('ตรวจสำเนาที่เลือกในหน้านี้ / 20 รายการแรก','verify')+'</div>'+
+ table(['เลือก','ชื่อ / โครงสร้าง','ประเภท','ขนาด','สถานะ','ต้นทาง','ปลายทาง'],visible.map(r=>tr([
+ '<input type="checkbox" aria-label="เลือก '+attr(r.name)+'" data-item="'+attr(r.id)+'" '+(r.selected?'checked':'')+' '+(!canSelect||r.status!=='PENDING'?'disabled':'')+'>',
+ '<div style="padding-left:'+Math.min(60,Number(r.depth)*11)+'px;max-width:330px;overflow:hidden;text-overflow:ellipsis" title="'+attr(r.path)+'">'+(r.mime===foldersMime?'<button class="icon-btn small" data-action="toggleFolder" data-path="'+attr(r.path)+'">'+(state.collapsedPaths.has(r.path)?'▸':'▾')+'</button>▱ ':'▤ ')+esc(r.name)+'</div><small class="path" title="'+attr(r.error)+'">'+esc(r.error||r.path)+'</small>',
+ esc(mimeName(r.mime)),bytes(r.size),badge(r.status),link(r.sourceId),link(r.destId)
+ ])))+pag(d,'detailQuery'));
+}
+function browseView(d){state.browseData=d;return panel('สำรวจ Google Drive','<div class="toolbar"><b>'+esc(d.parent.name)+'</b>'+link(d.parent.id)+button('My Drive','browseRoot')+button('ย้อนกลับ','browseBack','','small')+button('โฟลเดอร์ใหม่','newFolder')+'</div>'+(d.incomplete?'<div class="notice">Drive รายงานผลไม่ครบ</div>':'')+table(['ชื่อ','ประเภท','ขนาด','จัดการ'],d.rows.map(r=>tr([esc(r.name),esc(mimeName(r.mime)),bytes(r.size),(r.mime===foldersMime?button('เปิดโฟลเดอร์','browseOpen','data-id="'+attr(r.id)+'"','small'):'')+' '+link(r.id)])))+(d.next?button('หน้าถัดไป','browseNext','data-token="'+attr(d.next)+'"'):'')+'<div class="actions"><input id="browseId" placeholder="เปิดด้วย Folder ID หรือ URL" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)">'+button('เปิด','browseId')+'</div>');}
+function scheduleForm(s={}){
+ let o={};try{o=JSON.parse(s.options||'{}');}catch(e){}
+ return '<form id="scheduleForm"><input type="hidden" name="id" value="'+attr(s.id||'')+'"><div class="formgrid">'+copyFields(s,o)+selectField('kind','ประเภท',[['schedule','ตั้งเวลาสำรองข้อมูล'],['template','บันทึกแม่แบบ']],s.kind||'schedule')+selectField('frequency','ความถี่',[['daily','ทุกวัน'],['weekly','ทุกสัปดาห์'],['monthly','ทุกเดือน']],s.frequency||'daily')+field('hour','ชั่วโมง (เวลาไทย 0–23)',s.hour??2,'number','min="0" max="23"')+selectField('weekday','วันประจำสัปดาห์',[['0','อาทิตย์'],['1','จันทร์'],['2','อังคาร'],['3','พุธ'],['4','พฤหัสบดี'],['5','ศุกร์'],['6','เสาร์']],s.weekday??0)+field('monthday','วันที่ประจำเดือน (1–28)',s.monthday||1,'number','min="1" max="28"')+check('enabled','เปิดใช้งานตารางเวลา',s.enabled??true)+'</div><div class="info">งานตามตารางจะเริ่มคัดลอกอัตโนมัติหลังสแกนครบ หากถึงขอบเขตสแกนจะรอให้ยืนยันสแกนต่อ</div><button class="btn primary">บันทึก</button></form>';
+}
+function backupView(rows){state.schedules=rows;return panel('ตารางสำรองข้อมูลและแม่แบบ',table(['ชื่อ','ประเภท','กำหนดเวลา','สถานะ','ครั้งล่าสุด','จัดการ'],rows.map(s=>tr([esc(s.name),s.kind==='template'?'แม่แบบ':'สำรองข้อมูล',s.kind==='template'?'—':esc(s.frequency)+' · '+esc(s.hour)+':00',s.kind==='template'?'—':s.enabled?'เปิด':'ปิด',date(s.lastRun),button('ใช้งาน','runSchedule','data-id="'+attr(s.id)+'"','small')+' '+button('แก้ไข','editSchedule','data-id="'+attr(s.id)+'"','small')+' '+(s.kind==='schedule'?button(s.enabled?'ปิด':'เปิด','toggleSchedule','data-id="'+attr(s.id)+'" data-enabled="'+!s.enabled+'"','small'):'')+' '+button('ลบ','deleteSchedule','data-id="'+attr(s.id)+'"','small danger')]))),button('＋ เพิ่ม','newSchedule','','primary'));}
+function settingsView(c){
+ return panel('ตั้งค่าการทำงาน','<form id="settingsForm"><div class="formgrid">'+field('appName','ชื่อโปรแกรม',c.appName)+selectField('theme','ธีม',[['light','สว่าง'],['dark','มืด']],c.theme)+field('defaultDestination','ปลายทางเริ่มต้น (ID / URL)',c.defaultDestination)+selectField('duplicate','นโยบายชื่อซ้ำ',[['rename','สร้างชื่อใหม่'],['skip','ข้าม'],['reuse','ใช้โฟลเดอร์เดิม']],c.duplicate)+selectField('shortcut','ทางลัด',[['skip','ข้าม'],['link','สร้างทางลัดใหม่']],c.shortcut)+field('batchSize','รายการคัดลอกต่อรอบ',c.batchSize,'number','min="1" max="100"')+field('scanPageSize','รายการสแกนต่อหน้า API',c.scanPageSize,'number','min="10" max="1000"')+field('scanLimit','ขอบเขตสแกนเริ่มต้น',c.scanLimit,'number','min="10" max="100000"')+field('previewSize','รายการต่อหน้า',c.previewSize,'number','min="10" max="300"')+field('retryLimit','จำนวนครั้งลองใหม่',c.retryLimit,'number','min="1" max="8"')+field('logRetentionDays','เก็บ Logs (วัน)',c.logRetentionDays,'number','min="1" max="3650"')+field('notifyEmail','อีเมลแจ้งเตือน (บัญชีเจ้าของ)',c.notifyEmail,'email')+'</div><div class="actions"><button class="btn primary">บันทึกการตั้งค่า</button></div></form>');
+}
+function formData(form){const p=Object.fromEntries(new FormData(form));['dateFolder','incremental','enabled'].forEach(k=>{if(form.elements[k])p[k]=form.elements[k].checked;});return p;}
+function jobPayload(form){const p=formData(form);return {...p,options:{rootName:p.rootName,duplicate:p.duplicate,shortcut:p.shortcut,scanLimit:p.scanLimit,dateFolder:p.dateFolder,incremental:p.incremental}};}
+async function picker(parent='root',token=''){
+ const d=await rpc('browse',{parent,token,foldersOnly:state.picker.foldersOnly});state.picker.parent=d.parent.id;
+ const rows=d.rows.map(r=>tr([esc(r.name),esc(mimeName(r.mime)),(r.mime===foldersMime?button('เปิด','pickOpen','data-id="'+attr(r.id)+'"','small'):'')+' '+button('เลือก','pickChoose','data-id="'+attr(r.id)+'"','small primary')]));
+ const common='<div class="toolbar">'+button('My Drive','pickOpen','data-id="root"')+(d.parents[0]?button('ย้อนกลับ','pickOpen','data-id="'+attr(d.parents[0])+'"'):'')+'<b>'+esc(d.parent.name)+'</b>'+button('เลือกโฟลเดอร์นี้','pickChoose','data-id="'+attr(d.parent.id)+'"','primary')+'</div>';
+ // Picker inside a schedule dialog uses an inline overlay, preserving the edit form.
+ const html=common+table(['ชื่อ','ประเภท','จัดการ'],rows)+(d.next?button('ถัดไป','pickNext','data-token="'+attr(d.next)+'"'):'')+button('กลับ','pickClose','','small');
+ if(state.picker.inModal){let host=$('pickerOverlay');if(!host){host=document.createElement('div');host.id='pickerOverlay';$('modalBody').append(host);$('scheduleForm').classList.add('hidden');}host.innerHTML=html;}
+ else modal('เลือกไฟล์หรือโฟลเดอร์',html);
+}
+function closePicker(){if(state.picker?.inModal){$('pickerOverlay')?.remove();$('scheduleForm')?.classList.remove('hidden');}else $('modal').close();state.picker=null;}
+function saveFile(name,text,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function csv(rows){if(!rows.length)return '';const keys=Object.keys(rows[0]).filter(k=>k!=='_row');const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};return '\ufeff'+keys.map(cell).join(',')+'\r\n'+rows.map(r=>keys.map(k=>cell(r[k])).join(',')).join('\r\n');}
+document.addEventListener('submit',e=>{
+ const form=e.target;if(!['newForm','jobSearch','detailSearch','logSearch','settingsForm','scheduleForm'].includes(form.id))return;e.preventDefault();
+ actionRun(async()=>{
+  if(form.id==='newForm'){const r=await rpc('create',jobPayload(form));state.detailQuery={page:1,q:'',type:'all',sort:'tree',ext:'',from:'',to:''};state.collapsedPaths.clear();toast('สร้างงานแล้ว');await navigate('detail',r.id);}
+  else if(form.id==='jobSearch'){state.jobQuery={...formData(form),page:1};await refresh();}
+  else if(form.id==='detailSearch'){state.detailQuery={...formData(form),page:1};await refresh();}
+  else if(form.id==='logSearch'){state.logQuery={...formData(form),page:1};await refresh();}
+  else if(form.id==='settingsForm'){await rpc('saveSettings',formData(form));toast('บันทึกแล้ว');await refresh();}
+  else if(form.id==='scheduleForm'){await rpc('saveSchedule',jobPayload(form));$('modal').close();toast('บันทึกแล้ว');await refresh();}
+ });
+});
+document.addEventListener('change',e=>{
+ const el=e.target;if(!el.matches('[data-item]'))return;
+ actionRun(async()=>{await rpc('select',{id:state.jobId,ids:[el.dataset.item],selected:el.checked,cascade:true});await refresh();});
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,d=b.dataset;
+ e.preventDefault();
+ const simple=()=>actionRun(async()=>{
+  switch(a){
+   case 'nav':if(d.page==='queue'||d.page==='history')state.jobQuery={page:1,q:'',status:''};await navigate(d.page);break;
+   case 'refresh':await refresh();break;
+   case 'openJob':state.detailQuery={page:1,q:'',type:'all',sort:'tree',ext:'',from:'',to:''};state.collapsedPaths.clear();await navigate('detail',d.id);break;
+   case 'page':state[d.key].page=Number(d.page);await refresh();break;
+   case 'inspect':{const p=jobPayload($('newForm'));const r=await rpc('inspect',p);$('inspectResult').innerHTML='<div class="info"><b>ต้นทาง:</b> '+esc(r.source.name)+' · '+esc(r.source.owner||'เจ้าของไม่แสดง')+'<br><b>ปลายทาง:</b> '+esc(r.destination.name)+' · '+(r.destination.canWrite?'มีสิทธิ์เขียน':'ไม่มีสิทธิ์เขียน')+'</div>';break;}
+   case 'tick':await rpc('tick');toast('ประมวลผลรอบนี้เรียบร้อย');await refresh();break;
+   case 'selectAll':await rpc('select',{id:state.jobId,...state.detailQuery,all:true,selected:d.selected==='true',cascade:state.detailQuery.type==='all'&&!state.detailQuery.q&&!state.detailQuery.ext&&!state.detailQuery.from&&!state.detailQuery.to});await refresh();break;
+   case 'toggleFolder':state.collapsedPaths.has(d.path)?state.collapsedPaths.delete(d.path):state.collapsedPaths.add(d.path);await refresh();break;
+   case 'expandAll':state.collapsedPaths.clear();await refresh();break;
+   case 'collapseAll':state.detail.rows.filter(r=>r.mime===foldersMime).forEach(r=>state.collapsedPaths.add(r.path));await refresh();break;
+   case 'exportItems':saveFile('KDFCS_items_page.csv',csv(state.detail.rows),'text/csv;charset=utf-8');break;
+   case 'verify':{const ids=state.detail.rows.filter(r=>r.selected&&r.destId).map(r=>r.id);const r=await rpc('verify',{id:state.jobId,ids});modal('ตรวจสอบสำเนา',table(['รายการ','ตรวจพบ','Checksum'],r.map(i=>tr([esc(i.name),i.ok?'✓':'×',esc(i.checksum)]))));break;}
+   case 'browseRoot':state.browseParent='root';state.browseToken='';state.browseStack=[];await refresh();break;
+   case 'browseOpen':state.browseStack.push(state.browseParent);state.browseParent=d.id;state.browseToken='';await refresh();break;
+   case 'browseBack':state.browseParent=state.browseStack.pop()||'root';state.browseToken='';await refresh();break;
+   case 'browseNext':state.browseToken=d.token;await refresh();break;
+   case 'browseId':state.browseParent=$('browseId').value||'root';state.browseToken='';await refresh();break;
+   case 'newFolder':{const name=prompt('ชื่อโฟลเดอร์ใหม่');if(name&&name.trim()){await rpc('newFolder',{parent:state.browseParent,name});toast('สร้างโฟลเดอร์แล้ว');await refresh();}break;}
+   case 'pick':state.picker={target:d.target,foldersOnly:d.folders==='true',inModal:$('modal').open};await picker();break;
+   case 'pickOpen':await picker(d.id);break;
+   case 'pickNext':await picker(state.picker.parent,d.token);break;
+   case 'pickChoose':$(state.picker.target).value=d.id;closePicker();break;
+   case 'pickClose':closePicker();break;
+   case 'newSchedule':modal('เพิ่มตารางสำรอง / แม่แบบ',scheduleForm());break;
+   case 'editSchedule':modal('แก้ไขตารางสำรอง / แม่แบบ',scheduleForm(state.schedules.find(s=>s.id===d.id)));break;
+   case 'toggleSchedule':await rpc('toggleSchedule',{id:d.id,enabled:d.enabled==='true'});await refresh();break;
+   case 'runSchedule':{const r=await rpc('runSchedule',{id:d.id});await navigate('detail',r.id);break;}
+   case 'repair':await rpc('repairTrigger');toast('ตรวจสอบ Trigger แล้ว');await refresh();break;
+   case 'export':if(d.format==='csv')saveFile('KDFCS_report.csv',csv(state.report),'text/csv;charset=utf-8');else saveFile('KDFCS_report.json',JSON.stringify(state.report,null,2),'application/json');break;
+   case 'print':window.print();break;
+   case 'closeModal':$('modal').close();break;
+  }
+ });
+ if(a==='control'){
+   const run=async()=>{const r=await rpc('control',{id:state.jobId,command:d.command});toast('ดำเนินการแล้ว');if(r.id)await navigate('detail',r.id);else await refresh();};
+   if(['start','cancel','retry','repeat'].includes(d.command))confirmBox('ยืนยันคำสั่ง',d.command==='start'?'เริ่มสร้างสำเนาที่ปลายทางตามรายการที่เลือกใช่หรือไม่?':d.command==='cancel'?'ยกเลิกงานโดยเก็บไฟล์ที่สร้างไปแล้วใช่หรือไม่?':'ดำเนินการตามคำสั่งที่เลือกใช่หรือไม่?',run);else actionRun(run);
+ }else if(a==='deleteSchedule')confirmBox('ลบแม่แบบ / ตารางเวลา','ลบเฉพาะตารางเวลา ไม่ลบงานและไฟล์ที่สำรองแล้ว',async()=>{await rpc('deleteSchedule',{id:d.id});await refresh();});
+ else if(a==='prune')confirmBox('ล้าง Logs เก่า','ลบเฉพาะบันทึกที่เกินจำนวนวันที่ตั้งไว้',async()=>{const r=await rpc('pruneLogs');toast('ลบ '+r.removed+' รายการ');await refresh();});
+ else simple();
+});
+// Offline demo (no Google credentials, no network calls).
+const demo={settings:{appName:'Krunid Drive File Copier Studio',theme:'light',defaultDestination:'demo_dest',duplicate:'rename',shortcut:'skip',scanLimit:1000,batchSize:20,scanPageSize:100,previewSize:50,retryLimit:3,logRetentionDays:90,notifyEmail:''},jobs:[],items:{},schedules:[],logs:[]};
+function demoSeed(p={}){
+ const id='demo_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+ const job={id,name:p.name||'สำรองคลังเอกสารการสอน',sourceId:p.sourceId||'demo_source',destinationId:p.destinationId||'demo_dest',sourceName:'คลังเอกสารการสอน',destinationName:'สำรองข้อมูล',status:'SCANNING',created:new Date().toISOString(),updated:new Date().toISOString(),scanDone:false,options:JSON.stringify(p.options||{}),error:''};
+ demo.jobs.unshift(job);
+ const specs=[['คลังเอกสารการสอน',foldersMime,0,0],['สื่อการสอน',foldersMime,1,0],['ใบงานภาษาไทย.pdf','application/pdf',2,2100000],['แผนการสอน','application/vnd.google-apps.document',2,''],['ทะเบียนนักเรียน','application/vnd.google-apps.spreadsheet',1,''],['รูปกิจกรรม.jpg','image/jpeg',1,3400000],['ไฟล์จำกัดสิทธิ์.pdf','application/pdf',1,5000]];
+ demo.items[id]=specs.map((x,i)=>({id:id+'_'+i,sourceId:'demo_source_'+i,name:x[0],mime:x[1],depth:x[2],size:x[3],path:x[2]===0?x[0]:'คลังเอกสารการสอน/'+(x[2]===2?'สื่อการสอน/':'')+x[0],selected:i!==6,status:i===6?'BLOCKED':'PENDING',destId:'',error:i===6?'จำกัดสิทธิ์คัดลอก':'',modified:new Date().toISOString()}));
+ demo.logs.unshift({level:'INFO',time:new Date().toISOString(),message:'สร้างงานตัวอย่าง'});return id;
+}
+function demoStats(items){
+ return {total:items.length,files:items.filter(r=>r.mime!==foldersMime).length,folders:items.filter(r=>r.mime===foldersMime).length,bytes:items.reduce((a,r)=>a+Number(r.size||0),0),unknownSizes:items.filter(r=>r.size===''&&r.mime!==foldersMime).length,blocked:items.filter(r=>r.status==='BLOCKED').length,shortcuts:0,selected:items.filter(r=>r.selected).length,done:items.filter(r=>r.status==='DONE').length,failed:items.filter(r=>r.status==='FAILED').length,skipped:items.filter(r=>['SKIPPED','BLOCKED'].includes(r.status)).length};
+}
+function mockPage(rows,p){const size=Number(p.size||50),pages=Math.max(1,Math.ceil(rows.length/size)),page=Math.min(pages,Math.max(1,Number(p.page||1)));return {rows:rows.slice((page-1)*size,page*size),size,pages,page,total:rows.length};}
+function demoFilter(r,p){return (!p.q||r.path.toLowerCase().includes(p.q.toLowerCase()))&&(!p.type||p.type==='all'||p.type==='files'&&r.mime!==foldersMime||p.type==='folders'&&r.mime===foldersMime||p.type==='blocked'&&['BLOCKED','SKIPPED'].includes(r.status)||p.type==='done'&&r.status==='DONE'||p.type==='failed'&&r.status==='FAILED'||p.type==='pdf'&&r.mime==='application/pdf'||p.type==='docs'&&r.mime.endsWith('.document')||p.type==='sheets'&&r.mime.endsWith('.spreadsheet')||r.mime.startsWith(p.type+'/'))&&(!p.ext||r.name.toLowerCase().endsWith('.'+p.ext.toLowerCase()));}
+async function mock(a,p){
+ const j=demo.jobs.find(x=>x.id===p.id),items=demo.items[p.id]||[];
+ switch(a){
+ case 'bootstrap':return {version:'1.1.0',owner:'DEMO',settings:demo.settings,dbUrl:'',stats:demoStats(Object.values(demo.items).flat()),jobs:demo.jobs,storage:{usage:407900000,limit:15000000000},counts:{total:demo.jobs.length,done:demo.jobs.filter(j=>j.status==='DONE').length,running:demo.jobs.filter(j=>['SCANNING','QUEUED','COPYING'].includes(j.status)).length,paused:demo.jobs.filter(j=>j.status==='PAUSED').length,partial:demo.jobs.filter(j=>j.status==='PARTIAL').length,failed:demo.jobs.filter(j=>j.status==='FAILED').length,cancelled:demo.jobs.filter(j=>j.status==='CANCELLED').length}};
+ case 'jobs':return mockPage(demo.jobs.filter(r=>(!p.active||!['DONE','PARTIAL','CANCELLED','FAILED'].includes(r.status))&&(!p.q||r.name.includes(p.q))&&(!p.status||r.status===p.status)),p);
+ case 'detail':return {job:j,stats:demoStats(items),...mockPage(items.filter(r=>demoFilter(r,p)),p)};
+ case 'inspect':return {source:{name:'คลังเอกสารการสอน',owner:'บัญชีตัวอย่าง'},destination:{name:'สำรองข้อมูล',canWrite:true}};
+ case 'create':return {id:demoSeed(p)};
+ case 'tick':{const t=demo.jobs.find(r=>['SCANNING','QUEUED','COPYING'].includes(r.status));if(!t)return {idle:true};if(t.status==='SCANNING'){t.scanDone=true;t.status='READY';}else{t.status='COPYING';demo.items[t.id].filter(r=>r.status==='PENDING').slice(0,3).forEach(r=>{r.status=r.selected?'DONE':'SKIPPED';r.destId=r.selected?'demo_copy_'+r.id:'';});if(!demo.items[t.id].some(r=>r.status==='PENDING'))t.status=demoStats(demo.items[t.id]).skipped?'PARTIAL':'DONE';}t.updated=new Date().toISOString();return {status:t.status};}
+ case 'control':if(p.command==='repeat')return {id:demoSeed(j)};if(p.command==='start')j.status='QUEUED';if(p.command==='pause')j.status='PAUSED';if(p.command==='resume')j.status=j.scanDone?'QUEUED':'SCANNING';if(p.command==='cancel')j.status='CANCELLED';if(p.command==='continueScan')j.status='SCANNING';if(p.command==='retry'){items.filter(i=>i.status==='FAILED').forEach(i=>i.status='PENDING');j.status='QUEUED';}return {ok:true};
+ case 'select':{const target=items.filter(r=>p.all?demoFilter(r,p):(p.ids||[]).includes(r.id));items.forEach(r=>{if(r.status==='PENDING'&&(target.includes(r)||p.cascade&&target.some(t=>r.path.startsWith(t.path+'/'))))r.selected=p.selected;});return {ok:true};}
+ case 'browse':return {parent:{id:p.parent||'root',name:p.parent==='root'?'My Drive':'โฟลเดอร์ตัวอย่าง'},parents:p.parent==='root'?[]:['root'],rows:[{id:'demo_source',name:'คลังเอกสารการสอน',mime:foldersMime},{id:'demo_dest',name:'โฟลเดอร์สำรอง',mime:foldersMime},...(!p.foldersOnly?[{id:'demo_file',name:'แผนการสอน.pdf',mime:'application/pdf',size:1024}]:[])],next:''};
+ case 'newFolder':return {id:'demo_new',name:p.name};
+ case 'schedules':return demo.schedules;
+ case 'saveSchedule':{const v={...p,id:p.id||'schedule'+Date.now(),options:JSON.stringify(p.options)};demo.schedules=demo.schedules.filter(s=>s.id!==v.id);demo.schedules.unshift(v);return {id:v.id};}
+ case 'toggleSchedule':demo.schedules.find(s=>s.id===p.id).enabled=p.enabled;return {ok:true};
+ case 'deleteSchedule':demo.schedules=demo.schedules.filter(s=>s.id!==p.id);return {ok:true};
+ case 'runSchedule':return {id:demoSeed(demo.schedules.find(s=>s.id===p.id))};
+ case 'settings':return demo.settings;
+ case 'saveSettings':Object.assign(demo.settings,p);return demo.settings;
+ case 'logs':return mockPage(demo.logs,p);
+ case 'pruneLogs':return {removed:0};
+ case 'health':return {drive:'OK',version:'1.1.0',workerTriggers:1,spreadsheet:'จำลอง',owner:'DEMO',tables:['Settings','Jobs','JobItems','Schedules','Logs'].map(name=>({name,rows:0}))};
+ case 'repairTrigger':return {ok:true};
+ case 'report':return demo.jobs.map(j=>({...j,...demoStats(demo.items[j.id])}));
+ case 'verify':return items.filter(i=>i.destId).slice(0,20).map(i=>({id:i.destId,name:i.name,ok:true,checksum:'จำลอง'}));
+ default:throw new Error('Demo ไม่รองรับ '+a);
+ }
+}
+if(isDemo){demoSeed();demo.jobs[0].status='READY';demo.jobs[0].scanDone=true;}
+navigate('dashboard');
+setInterval(async()=>{
+ if(state.busy||$('modal').open||document.hidden||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+ if(state.page==='detail'&&['SCANNING','QUEUED','COPYING'].includes(state.detail?.job.status)){
+  try{await refresh();}catch(e){/* next scheduled refresh */} 
+ }
+},15000);
+</script>
+
+</body></html>
